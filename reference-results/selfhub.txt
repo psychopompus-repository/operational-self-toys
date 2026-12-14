@@ -1,0 +1,38 @@
+A. Identifiability: can covariance alone tell the SELF common factor from an EXOGENOUS common factor?
+   S (self: g=1, wind=0)       : mean off-diag cov = 0.998; top eigenvalues 8.23, 0.25; reafference loading u = -slope on a = +1.000
+   W (wind: g=0, wind sd=1)    : mean off-diag cov = 0.998; top eigenvalues 8.24, 0.25; reafference loading u = -slope on a = -0.002
+   max |Cov_S - Cov_W| over all entries = 0.005  (sampling error scale ~ 0.003): covariance cannot separate the two
+
+B1. Attractor of online reafference learning u <- u - eta*a*(dO + u*a), fixed point u*=g=1; time for mean(u) to reach 0.95 from 0
+   sigma_a   measured steps (mean of 5 seeds)   predicted ln(20)/(eta*sigma_a^2)   measured*sigma_a^2*eta
+      0.0              never (u stays 0)                        inf   -
+      0.1                          29566                      29957   2.96
+      0.3                           3118                       3329   2.81
+      1.0                            286                        300   2.86
+      3.0                             27                         33   2.43
+
+B2. Closed loop: a_t = -kappa*dObar_(t-1) + d_t (dither), wind AR(1) rho=0.8; true loading g=1. OLS vs instrumental variable (dither as instrument)
+   kappa  dither_sd   u_OLS    u_IV   (truth 1.000)
+     0.0        0.3    1.001    1.001
+     0.0        1.0    1.000    1.000
+     0.5        0.3    1.690    1.001
+     0.5        1.0    1.245    1.000
+     1.0        0.3    1.000    1.000
+     1.0        1.0    1.000    1.000
+
+C. Reinforcement: new node links to existing node i with prob ~ deg_i^gamma. 20 seed nodes, node 0 = somatic anchor with head start w0; 1500 added nodes; 200 runs
+   gamma  w0   P(anchor is top hub)   mean share of top hub   distinct seed winners (of 20) over 200 runs
+    0.5    1                 0.025                  0.005   20
+    0.5    3                 0.170                  0.005   20
+    0.5   10                 0.975                  0.008   3
+    1.0    1                 0.015                  0.016   20
+    1.0    3                 0.340                  0.016   20
+    1.0   10                 0.975                  0.034   5
+    1.5    1                 0.055                  0.321   20
+    1.5    3                 0.545                  0.343   20
+    1.5   10                 1.000                  0.459   1
+    2.0    1                 0.060                  0.480   20
+    2.0    3                 0.720                  0.486   20
+    2.0   10                 1.000                  0.496   1
+
+(elapsed 95s)

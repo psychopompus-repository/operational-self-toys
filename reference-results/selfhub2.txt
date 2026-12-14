@@ -1,0 +1,12 @@
+B2 (stable loop g*kappa<1). u_OLS simulated vs analytic (discrete Lyapunov), u_IV simulated (truth 1.000)
+   kappa  dither_sd   OLS_sim   OLS_analytic   IV_sim
+    0.00        0.3     0.997          1.000    0.997
+    0.00        1.0     0.999          1.000    0.999
+    0.25        0.3     2.034          2.036    0.997
+    0.25        1.0     1.151          1.153    0.999
+    0.50        0.3     1.690          1.690    0.997
+    0.50        1.0     1.245          1.246    0.999
+    0.75        0.3     1.273          1.273    0.997
+    0.75        1.0     1.176          1.177    0.999
+
+closed-form check, kappa=1.0 (g*kappa=1, unit root): stationary Lyapunov solution does not exist -> error A singular matrix detected: slice(s) [0] are singular.
